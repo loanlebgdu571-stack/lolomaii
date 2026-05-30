@@ -1,0 +1,12 @@
+# Types MIME pour hébergement Apache (InfinityFree, OVH mutualisé, etc.)
+AddType image/jpeg .jpg .jpeg .JPG .JPEG
+AddType image/png .png .PNG
+AddType image/webp .webp
+AddType audio/mpeg .mp3 .MP3
+
+# Autoriser l'accès aux dossiers images et audio
+<IfModule mod_headers.c>
+  <FilesMatch "\.(jpg|jpeg|png|webp|gif|mp3)$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+</IfModule>
